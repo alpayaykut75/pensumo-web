@@ -2,10 +2,10 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["TEAMID.app.pensumo"],
+        "appIDs": ["2WUP2PWS9S.app.pensumo"],
         "components": [{ "/": "/davet/*", "comment": "Davet bağlantıları uygulamada açılır" }]
       }
     ]
   },
-  "webcredentials": { "apps": ["TEAMID.app.pensumo"] }
+  "webcredentials": { "apps": ["2WUP2PWS9S.app.pensumo"] }
 }
