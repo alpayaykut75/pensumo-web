@@ -23,12 +23,13 @@
 
   function gecersiz(mesaj) {
     baslik.textContent = 'Bu davet artık geçerli değil';
-    aciklama.textContent = mesaj || 'Seni davet eden kişiden yeni bir bağlantı isteyebilirsin.';
-    ac.setAttribute('aria-disabled', 'true');
+    aciklama.textContent =
+      mesaj || 'Projeye zaten katıldıysan uygulamada açabilirsin. Değilse seni davet eden kişiden yeni bir bağlantı iste.';
   }
 
   if (!jeton) {
     gecersiz('Bağlantı eksik görünüyor.');
+    ac.setAttribute('aria-disabled', 'true');
     return;
   }
 
