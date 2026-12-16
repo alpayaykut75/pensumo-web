@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<title>Bağlantı izni · PENSUMO</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F4F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0E0D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+<link rel="stylesheet" href="/site.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<main class="sayfa">
+<a class="wordmark" href="/" aria-label="PENSUMO">PENSUM<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8.5A41.5 41.5 0 1 1 14.06 70.75" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/><circle cx="14.06" cy="29.25" r="9.5" fill="#D97757"/></svg></a>
+
+<div style="margin-top:48px">
+<section id="yukleniyor"><p class="ikincil">Bir saniye…</p></section>
+
+<form id="eposta-adimi" hidden style="display:flex;flex-direction:column;gap:16px">
+<h1>Pensumo hesabınla giriş yap</h1>
+<p class="ikincil" style="margin:0">Bağlantıyı onaylamak için önce giriş yap. E-postana 6 haneli bir kod gelecek.</p>
+<input id="eposta" class="girdi" type="email" autocomplete="email" inputmode="email" placeholder="E-posta" aria-label="E-posta" required>
+<button class="dugme" type="submit">Kod gönder</button>
+<p class="hata" id="eposta-hatasi" hidden></p>
+</form>
+
+<form id="kod-adimi" hidden style="display:flex;flex-direction:column;gap:16px">
+<h1>Kodu yaz</h1>
+<p class="ikincil" id="kod-aciklama" style="margin:0"></p>
+<input id="kod" class="girdi kod" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" aria-label="Kod" required>
+<button class="dugme" type="submit">Giriş yap</button>
+<button class="dugme ikinci" type="button" id="baska-eposta">Başka bir e-posta</button>
+<p class="hata" id="kod-hatasi" hidden></p>
+</form>
+
+<section id="izin-adimi" hidden style="display:flex;flex-direction:column;gap:16px">
+<h1><span id="istemci">Bir uygulama</span> Pensumo hesabına bağlanmak istiyor</h1>
+<div class="kart">
+<p style="margin:0 0 8px">İzin verirsen <strong id="istemci2">bu uygulama</strong> senin adına:</p>
+<ul style="margin:0;padding-left:20px">
+<li>Projelerini, üyelerini ve işlerini görebilir</li>
+<li>İş ekleyebilir, durumunu ve ayrıntılarını değiştirebilir</li>
+<li>İşlere yorum yazabilir</li>
+</ul>
+<p class="kucuk ikincil" style="margin:12px 0 0">Proje ya da hesap silemez. İzni istediğin zaman bağladığın uygulamanın ayarlarından kaldırabilirsin.</p>
+</div>
+<p class="kucuk ikincil" id="hesap" style="margin:0"></p>
+<button class="dugme" id="izin-ver">İzin ver</button>
+<button class="dugme ikinci" id="reddet">Reddet</button>
+<button class="dugme ikinci" id="cikis">Başka bir hesapla giriş yap</button>
+<p class="hata" id="izin-hatasi" hidden></p>
+</section>
+
+<section id="hata-adimi" hidden style="display:flex;flex-direction:column;gap:12px">
+<h1>Bu bağlantı açılamadı</h1>
+<p class="ikincil" id="hata-metni" style="margin:0"></p>
+</section>
+</div>
+
+<footer class="alt"><a href="/gizlilik">Gizlilik</a><a href="/kosullar">Koşullar</a><span class="ikincil">Fabro Studio</span></footer>
+</main>
+<script type="module" src="/oauth/izin.js"></script>
+</body>
+</html>
